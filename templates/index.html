@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Inicio - Semana8{% endblock %}
+{% block content %}
+<div class="py-5 text-center">
+  <h1 class="display-5">Semana8 MyProject</h1>
+  <p class="lead">Demostración de ModelForm + CBV y Form clásico + FBV. Subida de imágenes y autenticación.</p>
+  <p>
+    <a class="btn btn-primary" href="{% url 'app1:list' %}">Ver App1</a>
+    <a class="btn btn-outline-secondary" href="{% url 'app2:contacto' %}">Contacto App2</a>
+  </p>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">App1</h5>
+        <p class="card-text">CRUD con ModelForm y Class Based Views. Subida y visualización de imágenes.</p>
+        <a href="{% url 'app1:list' %}" class="stretched-link"></a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">App2</h5>
+        <p class="card-text">Formulario clásico en HTML procesado por una view basada en funciones.</p>
+        <a href="{% url 'app2:contacto' %}" class="stretched-link"></a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">AboutMe</h5>
+        <p class="card-text">Información del autor y del proyecto.</p>
+        <a href="{% url 'about' %}" class="stretched-link"></a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

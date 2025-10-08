@@ -1,0 +1,10 @@
+from django.urls import path
+from .views import ProductoListView, ProductoDetailView, ProductoCreateView, ProductoUpdateView, ProductoDeleteView
+
+urlpatterns = [
+    path('', ProductoListView.as_view(), name='list'),
+    path('nuevo/', ProductoCreateView.as_view(), name='create'),
+    path('<int:pk>/', ProductoDetailView.as_view(), name='detail'),
+    path('<int:pk>/editar/', ProductoUpdateView.as_view(), name='update'),
+    path('<int:pk>/eliminar/', ProductoDeleteView.as_view(), name='delete'),
+]

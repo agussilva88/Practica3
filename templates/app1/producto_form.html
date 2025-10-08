@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Formulario Producto{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <h2 class="mb-3">{% if object %}Editar{% else %}Crear{% endif %} producto</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field|add_class:"form-control" }}
+          {{ field.errors }}
+          {% if field.help_text %}
+            <div class="form-text">{{ field.help_text }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-primary" type="submit">Guardar</button>
+      <a class="btn btn-link" href="{% url 'app1:list' %}">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
